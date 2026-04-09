@@ -53,7 +53,7 @@ Resources:
     Properties:
       DBInstanceIdentifier: !Sub '${EnvironmentName}-db'
       Engine: mysql
-      EngineVersion: '8.0.35'
+      EngineVersion: '8.0'
       DBInstanceClass: !Ref DBInstanceClass
       AllocatedStorage: !Ref AllocatedStorage
       StorageType: gp3
@@ -116,10 +116,10 @@ Resources:
       BucketName: !Sub '${EnvironmentName}-evidence-bucket-${AWS::AccountId}'
       VersioningConfiguration:
         Status: Enabled
-      ServerSideEncryptionConfiguration:
-        - ServerSideEncryptionByDefault:
-            SSEAlgorithm: 'aws:kms'
-            KMSMasterKeyID: !GetAtt S3EncryptionKey.Arn
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
       PublicAccessBlockConfiguration:
         BlockPublicAcls: true
         BlockPublicPolicy: true
@@ -165,10 +165,10 @@ Resources:
       BucketName: !Sub '${EnvironmentName}-compliance-reports-${AWS::AccountId}'
       VersioningConfiguration:
         Status: Enabled
-      ServerSideEncryptionConfiguration:
-        - ServerSideEncryptionByDefault:
-            SSEAlgorithm: 'aws:kms'
-            KMSMasterKeyID: !GetAtt S3EncryptionKey.Arn
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
       PublicAccessBlockConfiguration:
         BlockPublicAcls: true
         BlockPublicPolicy: true
